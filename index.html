@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="地理大概念互動複習：重點卡與情境練習">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🌏%3C/text%3E%3C/svg%3E">
+<title>地理大概念互動複習</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#23262b;--mu:#6b7078;--ac:#1f6f5c;--ac2:#e3f1ed;--ok:#1b7a3d;--no:#b3352b;--bd:#dcd8cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191c;--card:#22262b;--tx:#eceae4;--mu:#9aa0a8;--ac:#6fd0b8;--ac2:#1f3a34;--ok:#6fd48f;--no:#ff8a7e;--bd:#383d44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191c;--card:#22262b;--tx:#eceae4;--mu:#9aa0a8;--ac:#6fd0b8;--ac2:#1f3a34;--ok:#6fd48f;--no:#ff8a7e;--bd:#383d44;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.w{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:.2em 0}.sub{color:var(--mu);margin:0 0 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+.tabs button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.core{background:var(--ac2);border-radius:12px;padding:14px 16px;margin:14px 0}
+.core b{color:var(--ac)}
+h2{font-size:1.1rem;margin:22px 0 8px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}details p{margin:.5em 0 .2em;color:var(--tx)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.o{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.o:hover:not(:disabled){border-color:var(--ac)}.o.ok{border-color:var(--ok);background:var(--ac2)}.o.no{border-color:var(--no)}
+.fb{margin:8px 0 0;font-size:.95rem;color:var(--mu)}.fb.ok b{color:var(--ok)}.fb.no b{color:var(--no)}
+.sc{color:var(--mu);font-size:.9rem}
+</style></head><body><div class="w">
+<h1>🌏 地理大概念互動複習</h1>
+<p class="sub">依「大概念」整理：先抓核心，再展開重點，最後用情境題檢查自己。</p>
+<div class="tabs" id="tabs"></div><div id="main"></div>
+</div>
+<script>
+const S=[
+{t:"空間分工與產業",core:"產業不是隨機落點：<b>自然條件決定誰能生產，資本與技術決定誰拿到利潤</b>，而分工與群聚把各地綁成一條鏈。",
+cards:[["礦產從哪裡來","板塊隱沒帶伴隨岩漿活動，易形成金屬礦；封閉乾燥盆地蒸發濃縮可形成鹽類與鹵水礦；沉積盆地則利於煤與油氣。先判斷「構造＋氣候＋沉積環境」。"],
+["初級產品出口的困境","只輸出原料的地區，價格由外部市場決定，景氣好壞難自主；加工與品牌等高附加價值集中在別處。可連結核心—邊陲、依賴關係與新國際分工。"],
+["分工與整合別混淆","分工＝不同企業或地區各做一段或一部分；整合＝同一企業把多個環節納入自己旗下。垂直看「生產階段」，水平看「同層級並列」。"],
+["群聚與外包的區位邏輯","聚集經濟靠共用人才、供應商與資訊，降低交易成本；外包適合可標準化、可遠距傳輸的流程；資料中心則重視電力、網路、金融與物流。"]],
+qs:[["某國八成出口收入來自單一礦產，國際價格崩跌時全國財政急縮。這最能說明哪種結構問題？",["產業群聚過度分散","對外部市場的依賴","水平整合過高","農業精緻化不足"],1,"收入受遠方價格左右，是依賴型經濟的典型風險。"],
+["手機品牌公司將鏡頭、電池、外殼分給不同國家的工廠生產，再集中組裝。這最接近何種關係？",["同一企業垂直整合","不同廠商協力分工","單一初級產品出口","農業區位租"],1,"多方各做零組件、協力完成，屬分工而非單一企業整合。"]]},
+{t:"水：循環、取用與衝突",core:"水是「循環中的流量」，人類取用若快過補給，就會在地表與地下留下後果，並在跨界流域變成政治問題。",
+cards:[["水循環失衡","超抽地下水使含水層壓縮，地面下陷；沿海地下水位下降，海水容易入侵，造成土壤與井水鹽化。補給量（入滲）要與取用量一起看。"],
+["河川補給型態","冰河融水與融雪高峰多在氣溫升高的暖季；降雨型河流則跟著雨季。看流量曲線：高峰月份＋氣溫＋海拔，能判斷補給來源。"],
+["跨國流域與築壩","上游掌控時間與水量，下游依賴灌溉與漁業；壩體改變流量季節、攔截泥沙與魚類洄游，下游平原與河口也受影響。"],
+["用水結構與指標","用水可分農業、工業、生活，比例隨經濟型態與氣候而異。人均看「分到多少」，單位面積看「土地上有多少」，兩者結論可能相反。"]],
+qs:[["一座沿海平原長年抽取地下水養殖，最可能同時出現哪兩種現象？",["地層下陷與井水變鹹","土石流與河道淤積","冰川後退與融雪提前","海岸隆起與湧升流"],0,"地下水減少使地層壓縮，也讓海水向內陸侵入。"],
+["某山區河流每年七、八月流量最大，且與氣溫曲線同步升高，主要補給來源最可能是？",["季節性降雨","冰河或積雪融水","地熱蒸氣","海霧凝結"],1,"高峰跟著暖季氣溫走，指向冰雪融水。"],
+["某內陸湖面積急速縮小，湖水主要來源河流被大量引去種棉花。這屬於哪類問題？",["流域水資源過度分配","洋流異常","風化作用增強","火山活動"],0,"入湖水量被上游灌溉取走，是流域尺度的供需失衡。"]]},
+{t:"風險與公平",core:"災害不是平均落在每個人身上：<b>自然危險度 × 社會脆弱度</b>，決定了誰受傷最重。",
+cards:[["東亞的雨與風","夏季海陸熱力差使盛行風轉向，帶來梅雨、颱風與短時強降雨；低窪、地下空間、排水不足處最先承受。"],
+["弱勢疊加（環境不正義）","收入有限者常只能住在租金低、但風險高的位置（低窪、陡坡、河畔、污染源旁），經濟與區位弱勢互相加乘。"],
+["人口遷移與推拉","工業化與都市就業吸引鄉村人口（拉力），原居地機會不足是推力；大量湧入導致住宅短缺，常形成非正式或劣質住宅。"],
+["大企業主導的發展","集中資本可快速擴張產業，但也可能擴大貧富差距、降低中小企業彈性，並在金融風暴時放大衝擊。"]],
+qs:[["某城山坡貧民區在豪雨中發生土石災害，而山下新社區少有損失。最能解釋這現象的概念是？",["中地等級","經濟與居住區位的雙重弱勢","水平整合","環域分析"],1,"低收入者被迫居於高危險區，風險被不均分配。"],
+["哪一項最屬於「拉力」？",["原居地農地連年歉收","都市工廠大量招工且薪資較高","家鄉水庫完工後被迫遷離","鄉村學校被裁併"],1,"目的地的就業與薪資是吸引遷入的因素。"]]},
+{t:"能源：條件、轉型與地緣",core:"能源要看三件事：<b>自然條件</b>（哪裡適合）、<b>更新速度</b>（用得完嗎）、<b>空間流動</b>（誰依賴誰）。",
+cards:[["更新週期差異","風與日照可持續；地下水需長期補注；冰川緩慢累積；化石燃料要數百萬年。「非再生」是指消耗快於形成。"],
+["再生能源的區位條件","風力：開闊、風穩定，或狹窄通道加速風；太陽能：晴朗少雲；地熱：板塊邊界與火山帶；水力：落差大且水量穩；生質：農林廢棄物充足。"],
+["管線與能源外交","管線把出口國與消費國綁在一起：雙方互相依賴，也可能成為談判籌碼；冬季暖氣需求造成季節性尖峰。能源援助會隨供應國景氣而變動。"],
+["用電需求與氣溫","極冷、極熱都會推高用電，因暖氣或冷氣而異。讀圖時分清「相關」與「因果」，並留意每個點代表的時間尺度。"],
+["污染的空間擴散","大氣污染順風向與氣流擴散，海洋污染循洋流與食物鏈移動；下風處、下游與洋流下游區都要評估。"]],
+qs:[["某乾燥高原想建大型光電場，最重要的自然條件是？",["年雨量多","晴天多、日照長","終年多霧","地震頻繁"],1,"光電依賴直射日照，少雲環境發電效率高。"],
+["某島國電力多靠進口燃料，因國際供應緊張而電價飆升。政府改推本地再生能源，主要目的為？",["降低外部依賴","增加進口關稅","擴大石油開採","減少降雨"],0,"本地能源可降低供應中斷與價格波動的風險。"]]},
+{t:"中心、土地與農業",core:"空間會依<b>距離、需求規模與成本</b>排出層級：越高級的服務需要越大的市場，越近市場的土地越被集約利用。",
+cards:[["中地三件套","商閾＝維持一家店所需的最低市場規模；商品圈＝消費者願意跑的最遠距離；中地等級＝能提供的商品與服務高低。高級中地商閾大、商品圈廣。"],
+["改變中地的因素","交通更方便、人口增加，商品圈可擴大；高級業種撤出會降低多樣性，等級下降。評價一個地點，要分開談「現況條件」與「層級高低」。"],
+["農業經營型態","粗放：單位面積投入低、規模大、機械化；集約：資本或勞力高投入、高產值；精緻：高品質、高附加價值；精準：以衛星定位、遙測與地理資訊調整投入。"],
+["地租與土地制度","離市場近，運費低，競標地租高，故用地更集約；開發權轉移是在保護與開發間做補償，讓受限土地的權利可被移轉到適合開發之處。"]],
+qs:[["某小鎮的唯一百貨公司關閉後，居民必須去鄰市購買高價商品。該小鎮的中地地位最可能如何變化？",["上升","不變","下降","變成最高級"],2,"提供的商品與服務減少，等級降低。"],
+["大草原上以大型機械耕作小麥，人力少、每公頃投入低。這屬於哪種經營？",["粗放經營","精緻經營","園藝集約","自給自足"],0,"規模大而單位面積投入低，是粗放特徵。"]]},
+{t:"看懂地圖、座標與圖表",core:"地理的工具是「把問題轉成空間操作」：先問要找距離、範圍、路線還是條件，再選對分析。",
+cards:[["GIS 分析類型","環域＝以點、線為中心畫距離範圍；視域＝從某處看得到哪裡；路徑＝找最佳路線；屬性查詢＝用條件篩選資料；疊圖＝合併多個圖層找關係。"],
+["平面座標怎麼讀","TWD97 這類投影座標：X 值越大越偏東，Y 值越大越偏北；比較兩點先看哪個軸，再配合已知位置判斷。"],
+["洋流與漁場","北半球亞熱帶環流多順時針，南半球逆時針；由低緯流向高緯者為暖流，反之為涼流或寒流。寒暖流交會與湧升流帶來營養鹽，易形成漁場。"],
+["大西洋洋流整理","暖流：灣流、北大西洋暖流、巴西暖流、赤道暖流；涼流：加那利、本吉拉；寒流：拉布拉多、福克蘭。位置先抓海盆，再抓流向與冷暖。"]],
+qs:[["想知道某座工廠周圍三公里內有多少住宅，應該用哪種分析？",["環域分析","視域分析","路徑分析","屬性查詢"],0,"以工廠為中心設定距離範圍，屬環域。"],
+["兩個地點 TWD97 座標為 P(250000, 2750000)、Q(250000, 2680000)，下列敘述何者正確？",["P 在 Q 東方","P 在 Q 北方","P 在 Q 西方","P 與 Q 同緯度"],1,"X 相同，Y 值較大者位置較北。"],
+["下列哪一條洋流屬於「由低緯流向高緯」的暖流？",["本吉拉洋流","拉布拉多洋流","巴西洋流","加那利洋流"],2,"巴西洋流由熱帶向南流，為暖流。"]]}
+];
+const tabs=document.getElementById("tabs"),main=document.getElementById("main");
+function show(i){
+ [...tabs.children].forEach((b,j)=>b.classList.toggle("on",i===j));
+ const s=S[i];let done=0,ok=0;
+ main.innerHTML=`<div class="core">${s.core}</div><h2>重點卡（點開看）</h2>`+
+ s.cards.map(c=>`<details><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join("")+
+ `<h2>情境練習 <span class="sc" id="sc"></span></h2>`+
+ s.qs.map((q,k)=>`<div class="q" data-k="${k}"><p>${k+1}. ${q[0]}</p>`+q[1].map((o,j)=>`<button class="o" data-j="${j}">${"ABCD"[j]}. ${o}</button>`).join("")+`<div class="fb"></div></div>`).join("");
+ main.querySelectorAll(".q").forEach(box=>{
+  const q=s.qs[+box.dataset.k];
+  box.querySelectorAll(".o").forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,good=j===q[2];
+   box.querySelectorAll(".o").forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add("ok")});
+   if(!good)b.classList.add("no");
+   const f=box.querySelector(".fb");f.className="fb "+(good?"ok":"no");
+   f.innerHTML=`<b>${good?"答對了":"再想想"}</b>　${q[3]}`;
+   done++;if(good)ok++;document.getElementById("sc").textContent=`（已作答 ${done}／${s.qs.length}，答對 ${ok}）`;
+  });
+ });
+}
+S.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.t;b.onclick=()=>show(i);tabs.appendChild(b)});
+show(0);
+</script></body></html>
